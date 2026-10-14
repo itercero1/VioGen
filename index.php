@@ -1,7 +1,7 @@
 <?php
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['empezar'])) {
-        require('empezar.php');
+    if (isset($_POST['formularioIncidencia'])) {
+        require('formularioIncidencia.php');
         exit;
     }
 }
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <h1>Proyecto VioGen</h1>
 
     <form method="post">
-        <button type="submit" name="empezar">Empezar</button>
+        <button type="submit" name="formularioIncidencia">Empezar</button>
     </form>
 
     <div>CREADO POR:</div>
