@@ -1,0 +1,106 @@
+/* ====== Variables ====== */
+:root {
+    --color-fondo: #f5f0fa;
+    --color-tarjeta: #ffffff;
+    --color-principal: #6a1b9a;
+    --color-principal-hover: #4a148c;
+    --color-texto: #2d2d3a;
+    --color-texto-suave: #6b6b7b;
+    --sombra: 0 10px 30px rgba(106, 27, 154, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-fondo: #1b1325;
+        --color-tarjeta: #2a1f38;
+        --color-principal: #b46be0;
+        --color-principal-hover: #cf94f0;
+        --color-texto: #f0eaf7;
+        --color-texto-suave: #b5a8c4;
+        --sombra: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* ====== Base ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/* ====== Título ====== */
+h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: 0.05em;
+    color: var(--color-principal);
+}
+
+/* ====== Botón ====== */
+button {
+    padding: 0.9rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--color-principal);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    background: var(--color-principal-hover);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 3px;
+}
+
+/* ====== Participantes ====== */
+/* Primer div: etiqueta "Participante" */
+div:first-of-type {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-texto-suave);
+}
+
+/* Segundo div: tarjeta con los nombres */
+div:last-of-type {
+    width: min(100%, 420px);
+    padding: 1.5rem 2rem;
+    line-height: 1.8;
+    background: var(--color-tarjeta);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+/* Si pones cada nombre en un <p>, quedan bien separados */
+div:last-of-type p + p {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
