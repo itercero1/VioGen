@@ -1,0 +1,184 @@
+/* ====== Variables (las mismas que inicio.css) ====== */
+:root {
+    --color-fondo: #f5f0fa;
+    --color-tarjeta: #ffffff;
+    --color-principal: #6a1b9a;
+    --color-principal-hover: #4a148c;
+    --color-texto: #2d2d3a;
+    --color-texto-suave: #6b6b7b;
+    --sombra: 0 10px 30px rgba(106, 27, 154, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-fondo: #1b1325;
+        --color-tarjeta: #2a1f38;
+        --color-principal: #b46be0;
+        --color-principal-hover: #cf94f0;
+        --color-texto: #f0eaf7;
+        --color-texto-suave: #b5a8c4;
+        --sombra: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* ====== Base ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.2rem 1rem;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/* ====== Títulos y textos ====== */
+h1 {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    letter-spacing: 0.05em;
+    color: var(--color-principal);
+}
+
+h2 {
+    margin: 0.5rem 0;
+    font-size: 1.15rem;
+    color: var(--color-principal);
+}
+
+p {
+    max-width: 700px;
+    line-height: 1.5;
+}
+
+/* ====== Tarjeta del formulario (ancha) ====== */
+form {
+    width: min(100%, 900px);
+    padding: 1.2rem 2rem 1.5rem;
+    line-height: 1.7;
+    text-align: left;
+    background: var(--color-tarjeta);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+/* Cada persona: los campos van de dos en dos (Nombre | DNI, Fecha | Correo) */
+.persona {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+}
+
+.persona + .persona {
+    margin-top: 0.6rem;
+}
+
+.persona h2 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95rem;
+}
+
+/* Tarjeta con los datos recibidos */
+.resultado {
+    width: min(100%, 900px);
+    padding: 1rem 2rem;
+    text-align: left;
+    background: var(--color-tarjeta);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.resultado p {
+    max-width: none;
+}
+
+/* ====== Campos ====== */
+input,
+textarea {
+    width: 100%;
+    margin-bottom: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto);
+    background: var(--color-fondo);
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 10px;
+}
+
+input[type="date"] {
+    color-scheme: light dark;
+}
+
+textarea {
+    min-height: 200px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-texto-suave);
+}
+
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 1px;
+}
+
+/* ====== Botón ====== */
+button {
+    display: block;
+    margin: 0.8rem auto 0;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--color-principal);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    background: var(--color-principal-hover);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 3px;
+}
+
+/* ====== Móvil: un campo por fila ====== */
+@media (max-width: 700px) {
+    .persona {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 1rem 1.2rem 1.5rem;
+    }
+}
