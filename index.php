@@ -1,10 +1,20 @@
 <?php
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['formularioIncidencia'])) {
+$datos = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $jsonRecibido = $_POST['datos'] ?? '{}';
+    $datos = json_decode($jsonRecibido, true) ?? [];
+    if (isset($_POST['comenzar'])) {
         require('formularioIncidencia.php');
-        exit;
+        die;
+    }
+    if (isset($_POST['inicio'])){
+        $incidencia = $_POST['incidencia'];
+        $datos['incidencia'] = $incidencia;
+        $json = json_encode($datos);
     }
 }
+$json = json_encode($datos);
+var_dump($_POST);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -17,8 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
     <h1>Proyecto VioGen</h1>
 
-    <form method="post">
-        <button type="submit" name="formularioIncidencia">Empezar</button>
+    <form method="post">    
+        <input type=hidden name=datos value="<?= htmlspecialchars($json)?>"/>
+        <button name="comenzar">Empezar</button>
     </form>
 
     <div>CREADO POR:</div>
