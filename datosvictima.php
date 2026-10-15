@@ -9,20 +9,20 @@ $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/formulario.css">
-    <title>Datos de la víctima y del denunciante</title>
+    <title>Datos de la víctima y del agresor</title>
 </head>
 <body>
-    <h1>DATOS DE LA VÍCTIMA Y DEL DENUNCIANTE</h1>
+    <h1>DATOS DE LA VÍCTIMA Y DEL AGRESOR</h1>
 
     <form method=post>
         <input type=hidden name=incidencia value="<?= $incidencia ?>">
 
         <div class=persona>
-            <h2>Datos del Denunciante</h2>
-            <label>Nombre: <input type=text name=nombredenunciante></label>
-            <label>DNI: <input type=text name=dnidenunciante></label>
-            <label>Fecha de nacimiento: <input type=date name=fechadenunciante></label>
-            <label>Correo electrónico: <input type=text name=correodenunciante></label>
+            <h2>Datos del Agresor</h2>
+            <label>Nombre: <input type=text name=nombreagresor></label>
+            <label>DNI: <input type=text name=dniagresor></label>
+            <label>Fecha de nacimiento: <input type=date name=fechaAgresor></label>
+            <label>Correo electrónico: <input type=text name=correoagresor></label>
         </div>
 
         <div class=persona>
