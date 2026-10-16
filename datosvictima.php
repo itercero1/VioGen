@@ -1,5 +1,11 @@
 <?php
-$incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
+    $jsonRecibido = $_POST['datos'] ?? '{}';
+    $datos = json_decode($jsonRecibido, true) ?? [];
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
+       
+    }
+    $json = json_encode($datos);
+    var_dump($_POST);
 ?>
 
 <!DOCTYPE html>
@@ -14,14 +20,13 @@ $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
     <h1>DATOS DE LA VÍCTIMA Y DEL AGRESOR</h1>
 
     <form method=post>
-        <input type=hidden name=incidencia value="<?= $incidencia ?>">
 
         <div class=persona>
             <h2>Datos del Agresor</h2>
-            <label>Nombre: <input type=text name=nombreagresor></label>
-            <label>DNI: <input type=text name=dniagresor></label>
+            <label>Nombre: <input type=text name=nombreAgresor></label>
+            <label>DNI: <input type=text name=dniAgresor></label>
             <label>Fecha de nacimiento: <input type=date name=fechaAgresor></label>
-            <label>Correo electrónico: <input type=text name=correoagresor></label>
+            <label>Correo electrónico: <input type=text name=correoAgresor></label>
         </div>
 
         <div class=persona>
@@ -33,7 +38,7 @@ $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
         </div>
 
         <button name=volverIncidencia>VOLVER A INCIDENCIAS</button>
-
+        <input type="hidden" name="datos" value="<?= htmlspecialchars($json) ?>"/>
         <button name=formDatos>ENVIAR</button>
     </form>
 </body>

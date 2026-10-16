@@ -4,20 +4,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jsonRecibido = $_POST['datos'] ?? '{}';
     $datos = json_decode($jsonRecibido, true) ?? [];
     if (isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
+        $datos['incidencia'] = $_POST['incidencia'] ?? '';
+        $json = json_encode($datos); 
         require('formularioIncidencia.php');
         die;
     }
 
-    if (isset($_POST['irVictima'])) {
+    if(isset($_POST['irVictima'])){
+        $datos['incidencia'] = $_POST['incidencia'] ?? ""; 
+        $_POST['datos'] = json_encode($datos);
         require('datosvictima.php');
         die;
     }
 
-
     if (isset($_POST['inicio'])){
         $incidencia = $_POST['incidencia'];
         $datos['incidencia'] = $incidencia;
-        $json = json_encode($datos);
     }
 }
 $json = json_encode($datos);

@@ -8,6 +8,13 @@
             require ('index.php');
             die;
         }
+
+        if(isset($_POST['irVictima'])){
+            $datos['incidencia'] = $_POST['incidencia'] ?? "";
+            $_POST['datos'] = json_encode($datos);
+            require ('datosvictima.php');
+            die;
+        }
         
     }
     $incidencia = $datos['incidencia'] ?? '';
