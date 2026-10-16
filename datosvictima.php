@@ -1,5 +1,4 @@
 <?php
-
 $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
 ?>
 
@@ -32,6 +31,8 @@ $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
             <label>Fecha de nacimiento: <input type=date name=fechanacimiento></label>
             <label>Correo electrónico: <input type=text name=correo></label>
         </div>
+
+        <button name=volverIncidencia>VOLVER A INCIDENCIAS</button>
 
         <button name=formDatos>ENVIAR</button>
     </form>

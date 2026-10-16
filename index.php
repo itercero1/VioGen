@@ -3,10 +3,17 @@ $datos = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jsonRecibido = $_POST['datos'] ?? '{}';
     $datos = json_decode($jsonRecibido, true) ?? [];
-    if (isset($_POST['comenzar'])) {
+    if (isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
         require('formularioIncidencia.php');
         die;
     }
+
+    if (isset($_POST['irVictima'])) {
+        require('datosvictima.php');
+        die;
+    }
+
+
     if (isset($_POST['inicio'])){
         $incidencia = $_POST['incidencia'];
         $datos['incidencia'] = $incidencia;

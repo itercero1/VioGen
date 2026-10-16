@@ -31,6 +31,7 @@
         <textarea name=incidencia placeholder="Comienza tu historia aqui..." ><?= htmlspecialchars($incidencia) ?></textarea><br>
         <input type="hidden" name="datos" value="<?= htmlspecialchars($json) ?>"/>
         <button name=inicio>VOLVER AL INICIO</button>
+        <button name=irVictima>IR A DATOS VÍCTIMA</button>
     </form>
 </body>
 </html>
