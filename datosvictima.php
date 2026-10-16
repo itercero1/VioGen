@@ -1,6 +1,11 @@
 <?php
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['formDatos'])) {
+    require('formularioviogen.php');
+    exit;
+}
 
 $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
+
 ?>
 
 <!DOCTYPE html>
@@ -8,7 +13,7 @@ $incidencia = htmlspecialchars($_POST['incidencia'] ?? '');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/formulario.css">
+    <link rel="stylesheet" href="css/inicio.css">
     <title>Datos de la víctima y del denunciante</title>
 </head>
 <body>
