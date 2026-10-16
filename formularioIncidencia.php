@@ -5,7 +5,7 @@
         if(isset($_POST['inicio'])){
             $datos['incidencia'] = $_POST['incidencia'] ?? "";
             $_POST['datos'] = json_encode($datos);
-            require 'index.php';
+            require ('index.php');
             die;
         }
         
