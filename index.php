@@ -21,6 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $incidencia = $_POST['incidencia'];
         $datos['incidencia'] = $incidencia;
     }
+
+    if(isset($_POST['formDatos'])){
+        require ('formularioviogen.php');
+        die;
+    }
 }
 $json = json_encode($datos);
 var_dump($_POST);
