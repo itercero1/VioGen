@@ -40,5 +40,26 @@
         },
         "puntos": 5,
         "valoracion": "MEDIO"
+    },
+    {
+        "id": "6ad664a68cd5c",
+        "fecha": "19\/10\/2026 20:42",
+        "incidencia": "",
+        "respuestas": {
+            "i1": "no",
+            "i2": "no",
+            "i3": "no",
+            "i4": "no",
+            "i5": "no",
+            "i6": "no",
+            "i7": "no",
+            "i8": "no",
+            "i9": "no",
+            "i10": "no",
+            "i11": "bajo",
+            "i12": "no"
+        },
+        "puntos": 0,
+        "valoracion": "BAJO"
     }
 ]
