@@ -4,7 +4,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jsonRecibido = $_POST['datos'] ?? '{}';
     $datos = json_decode($jsonRecibido, true) ?? [];
     if (isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
-        $datos['incidencia'] = $_POST['incidencia'] ?? '';
+        if (isset($_POST['nombreAgresor'])) {
+            $datos['agresor'] = [
+                'nombre' => $_POST['nombreAgresor'] ?? "",
+                'dni'    => $_POST['dniAgresor'] ?? "",
+                'fecha'  => $_POST['fechaAgresor'] ?? "",
+                'correo' => $_POST['correoAgresor'] ?? ""
+            ];
+            $datos['victima'] = [
+                'nombre' => $_POST['nombre'] ?? "",
+                'dni'    => $_POST['dni'] ?? "",
+                'fecha'  => $_POST['fechanacimiento'] ?? "",
+                'correo' => $_POST['correo'] ?? ""
+            ];
+        }
+        
         $json = json_encode($datos); 
         require('formularioIncidencia.php');
         die;
@@ -18,15 +32,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (isset($_POST['inicio'])){
-        $incidencia = $_POST['incidencia'];
-        $datos['incidencia'] = $incidencia;
+        $datos['incidencia'] = $_POST['incidencia'] ?? '';
     }
 
+   
     if(isset($_POST['formDatos'])){
+        $datos['agresor'] = [
+            'nombre' => $_POST['nombreAgresor'] ?? "",
+            'dni'    => $_POST['dniAgresor'] ?? "",
+            'fecha'  => $_POST['fechaAgresor'] ?? "",
+            'correo' => $_POST['correoAgresor'] ?? ""
+        ];
+        $datos['victima'] = [
+            'nombre' => $_POST['nombre'] ?? "",
+            'dni'    => $_POST['dni'] ?? "",
+            'fecha'  => $_POST['fechanacimiento'] ?? "",
+            'correo' => $_POST['correo'] ?? ""
+        ];
+        
+        $_POST['datos'] = json_encode($datos);
         require ('formularioviogen.php');
         die;
     }
 }
+
 $json = json_encode($datos);
 var_dump($_POST);
 ?>
@@ -42,7 +71,7 @@ var_dump($_POST);
     <h1>Proyecto VioGen</h1>
 
     <form method="post">    
-        <input type=hidden name=datos value="<?= htmlspecialchars($json)?>"/>
+        <input type="hidden" name="datos" value="<?= htmlspecialchars($json)?>"/>
         <button name="comenzar">Empezar</button>
     </form>
 
