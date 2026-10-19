@@ -1,1 +1,16 @@
-[]
+[
+    {
+        "nombre": "asdfgh",
+        "dni": "12345678a",
+        "fecha": "2026-10-07",
+        "correo": "asdfgh@gmail.com",
+        "idIncidencia": "6ad65c53edeae"
+    },
+    {
+        "nombre": "asdfgh",
+        "dni": "12345678a",
+        "fecha": "2026-10-07",
+        "correo": "asdfgh@gmail.com",
+        "idIncidencia": "6ad65cd0d1034"
+    }
+]

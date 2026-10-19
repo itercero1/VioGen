@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $json = json_encode($datos);
-var_dump($_POST);
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
