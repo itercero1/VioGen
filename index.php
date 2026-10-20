@@ -54,7 +54,7 @@ if(isset($_POST['irAgresor'])){
     require ('datosagresor.php');
     die;
 }
-/*//-----------------------lógica--------------------------------------
+//-----------------------lógica--------------------------------------
     if (isset($_POST['enviarViogen']) || isset($_POST['i1'])) {
         $puntos = 0;
         $respuestas = [];
@@ -126,15 +126,11 @@ if(isset($_POST['irAgresor'])){
         $agresores[] = $agresorData;
         file_put_contents('datos/agresores.json', json_encode($agresores, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-        echo "<div style='font-family: Arial; padding: 20px; background: #eafaf1; border: 2px solid #2ecc71;'>";
-        echo "<h1 style='color: #27ae60;'>¡Prueba Superada!</h1>";
-        echo "<h2>Puntuación calculada: $puntos</h2>";
-        echo "<h2>Nivel de riesgo: $valoracion</h2>";
-        echo "<hr><h3>Contenido de la mochila (\$datos):</h3><pre>";
-        print_r($datos);
-        echo "</pre></div>";
-        die;
-    }*/
+        if(isset($_POST['formDatos'])){
+            require 'html/informeFinal.html';
+            die;
+        }
+    }
 var_dump($_POST);
 
 
