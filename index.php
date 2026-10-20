@@ -1,60 +1,60 @@
 <?php
 $datos = [];
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $jsonRecibido = $_POST['datos'] ?? '{}';
-    $datos = json_decode($jsonRecibido, true) ?? [];
-    if (isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
-        if (isset($_POST['nombreAgresor'])) {
-            $datos['agresor'] = [
-                'nombre' => $_POST['nombreAgresor'] ?? "",
-                'dni'    => $_POST['dniAgresor'] ?? "",
-                'fecha'  => $_POST['fechaAgresor'] ?? "",
-                'correo' => $_POST['correoAgresor'] ?? ""
-            ];
-            $datos['victima'] = [
-                'nombre' => $_POST['nombre'] ?? "",
-                'dni'    => $_POST['dni'] ?? "",
-                'fecha'  => $_POST['fechanacimiento'] ?? "",
-                'correo' => $_POST['correo'] ?? ""
-            ];
-        }
-        
-        $json = json_encode($datos); 
-        require('formularioIncidencia.php');
-        die;
+if (isset($_POST['datos'])){
+    $datos = json_decode($_POST['datos'], true);
+}
+if(isset($_POST['pagina'])){
+    if($_POST['pagina'] === '1'){
+        $datos['incidencia'] = htmlspecialchars($_POST['incidencia'] ?? '');
+        $datos['i1'] = htmlspecialchars($_POST['i1'] ?? '');
+        $datos['i2'] = htmlspecialchars($_POST['i2'] ?? '');
+        $datos['i9'] = htmlspecialchars($_POST['i9'] ?? '');
+        $datos['i10'] = htmlspecialchars($_POST['i10'] ?? '');
     }
-
-    if(isset($_POST['irVictima'])){
-        $datos['incidencia'] = $_POST['incidencia'] ?? ""; 
-        $_POST['datos'] = json_encode($datos);
-        require('datosvictima.php');
-        die;
-    }
-
-    if (isset($_POST['inicio'])){
-        $datos['incidencia'] = $_POST['incidencia'] ?? '';
-    }
-
-   
-    if(isset($_POST['formDatos'])){
-        $datos['agresor'] = [
-            'nombre' => $_POST['nombreAgresor'] ?? "",
-            'dni'    => $_POST['dniAgresor'] ?? "",
-            'fecha'  => $_POST['fechaAgresor'] ?? "",
-            'correo' => $_POST['correoAgresor'] ?? ""
-        ];
+    if($_POST['pagina'] === '2'){
         $datos['victima'] = [
-            'nombre' => $_POST['nombre'] ?? "",
-            'dni'    => $_POST['dni'] ?? "",
-            'fecha'  => $_POST['fechanacimiento'] ?? "",
-            'correo' => $_POST['correo'] ?? ""
+            'nombre' => htmlspecialchars($_POST['nombre'] ?? ''),
+            'dni' => htmlspecialchars($_POST['dni'] ?? ''),
+            'correo' => htmlspecialchars($_POST['correo'] ?? ''),
+            'fecha' => htmlspecialchars($_POST['fechanacimiento'] ?? '')
         ];
-        
-        $_POST['datos'] = json_encode($datos);
-        require ('formularioviogen.php');
-        die;
+
+        $datos['i5'] = htmlspecialchars($_POST['i5'] ?? '');
+        $datos['i6'] = htmlspecialchars($_POST['i6'] ?? '');
+        $datos['i7'] = htmlspecialchars($_POST['i7'] ?? '');
+        $datos['i8'] = htmlspecialchars($_POST['i8'] ?? '');
+        $datos['i11'] = htmlspecialchars($_POST['i11'] ?? '');
+        $datos['i12'] = htmlspecialchars($_POST['i12'] ?? '');
     }
-//-----------------------lógica--------------------------------------
+
+    if($_POST['pagina'] === '3'){
+        $datos['agresor'] = [
+            'nombre' => htmlspecialchars($_POST['nombreAgresor'] ?? ''),
+            'dni' => htmlspecialchars($_POST['dniAgresor'] ?? ''),
+            'correo' => htmlspecialchars($_POST['correoAgresor'] ?? ''),
+            'fecha' => htmlspecialchars($_POST['fechaAgresor'] ?? '')
+        ];
+
+        $datos['i3'] = htmlspecialchars($_POST['i3'] ?? '');
+        $datos['i4'] = htmlspecialchars($_POST['i4'] ?? '');
+    }
+}
+
+if(isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
+    require ('formularioIncidencia.php');
+    die;
+}
+
+if(isset($_POST['irVictima'])){
+    require ('datosvictima.php');
+    die;
+}
+
+if(isset($_POST['irAgresor'])){
+    require ('datosagresor.php');
+    die;
+}
+/*//-----------------------lógica--------------------------------------
     if (isset($_POST['enviarViogen']) || isset($_POST['i1'])) {
         $puntos = 0;
         $respuestas = [];
@@ -134,11 +134,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         print_r($datos);
         echo "</pre></div>";
         die;
-    }
-    
-}
+    }*/
+var_dump($_POST);
 
-$json = json_encode($datos);
 
 ?>
 <!DOCTYPE html>
@@ -170,7 +168,7 @@ $json = json_encode($datos);
             <p class="hero-description">Un espacio para contar lo que está ocurriendo y ayudar a valorar cada situación con cuidado, respeto y confidencialidad.</p>
 
             <form method="post" class="landing-form">
-                <input type="hidden" name="datos" value="<?= htmlspecialchars($json) ?>"/>
+                <input type="hidden" name="datos" value="<?= htmlspecialchars(json_encode($datos)) ?>"/>
                 <button name="comenzar">
                     Comenzar ahora
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
