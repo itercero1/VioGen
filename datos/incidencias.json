@@ -355,5 +355,26 @@
         },
         "puntos": 3,
         "valoracion": "ALTO"
+    },
+    {
+        "id": "6ad8ddee2c9dc",
+        "fecha": "21\/10\/2026 17:44",
+        "incidencia": "HOla",
+        "respuestas": {
+            "i1": "si",
+            "i2": "no",
+            "i3": "no",
+            "i4": "no",
+            "i5": "no",
+            "i6": "no",
+            "i7": "no",
+            "i8": "no",
+            "i9": "no",
+            "i10": "no",
+            "i11": "bajo",
+            "i12": "no"
+        },
+        "puntos": 1,
+        "valoracion": "BAJO"
     }
 ]
