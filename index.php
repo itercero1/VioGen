@@ -55,7 +55,7 @@ if(isset($_POST['pagina'])){
         $datos['i4'] = htmlspecialchars($_POST['i4'] ?? '');
 
         $error = '';
-        if(empty($_POST['nombreAgresor']) || trim($_POST['nombre']) == ''){
+        if(empty($_POST['nombreAgresor']) || trim($_POST['nombreAgresor']) == ''){
             $error .= 'El nombre del agresor no puede estar vacio (debe rellenar este campo). <br />';
         }
         if (($_POST['dniAgresor'] ?? '') == '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dniAgresor'])) {
@@ -78,7 +78,7 @@ if(isset($_POST['pagina'])){
 
         // 1. Contamos SOLO las preguntas de riesgo (1 a 10)
         for ($i = 1; $i <= 10; $i++) {
-            $resp = $_POST['i' . $i] ?? 'no';
+            $resp = $datos['i' . $i] ?? 'no';
             $respuestas['i' . $i] = $resp;
             if ($resp === 'si') {
                 $puntos++;
