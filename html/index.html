@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/inicio.css?v=20261019-3">
+    <title>Inicio</title>
+</head>
+<body class="landing-page">
+    <header class="site-header">
+        <a class="brand" href="index.php" aria-label="Proyecto VioGen, inicio">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M16 27s-10-5.7-10-13a5.8 5.8 0 0 1 10-4 5.8 5.8 0 0 1 10 4c0 7.3-10 13-10 13Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M16 10v11m-4-5h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span>Proyecto <strong>VioGen</strong></span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span> Un espacio de escucha y orientación</span>
+    </header>
+
+    <main class="landing-hero">
+        <section class="hero-copy" aria-labelledby="hero-title">
+            <span class="eyebrow"><span></span> ACOMPAÑAMIENTO · PREVENCIÓN · APOYO</span>
+            <h1 id="hero-title">Tu voz importa.<br><span>Estamos para escucharte.</span></h1>
+            <p class="hero-description">Un espacio para contar lo que está ocurriendo y ayudar a valorar cada situación con cuidado, respeto y confidencialidad.</p>
+
+            <form action= "index.php" method="post" class="landing-form">
+                <input type="hidden" name="datos" value="<?= htmlspecialchars(json_encode($datos)) ?>"/>
+                <button name="comenzar">
+                    Comenzar ahora
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <span class="form-note">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M5.5 8V6a4.5 4.5 0 0 1 9 0v2m-10 0h11v9h-11V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Puedes avanzar a tu ritmo
+                </span>
+            </form>
+
+            <div class="hero-trust">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="m12 3 7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span><strong>Un paso cada vez</strong><small>Rellena la información con calma.</small></span>
+            </div>
+        </section>
+
+        <div class="hero-visual">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <img src="img/acompanamiento.svg" alt="Ilustración de dos personas conversando en un espacio tranquilo rodeado de plantas">
+            <div class="floating-note">
+                <span class="note-sparkle" aria-hidden="true">✳</span>
+                <span><strong>Te acompañamos</strong><small>Con respeto y sin juicios</small></span>
+            </div>
+            <span class="visual-caption">UN LUGAR SEGURO PARA EMPEZAR</span>
+        </div>
+    </main>
+
+    <footer class="landing-footer">
+        <span>PROYECTO VIOGEN</span>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <span>Creado por Iván Tercero Rodriguez, Lorenzo Lozano Gata y Rodrigo Prieto Pozo</span>
+    </footer>
+</body>
+</html>
