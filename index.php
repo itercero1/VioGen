@@ -27,17 +27,20 @@ if(isset($_POST['pagina'])){
         $datos['i11'] = htmlspecialchars($_POST['i11'] ?? '');
         $datos['i12'] = htmlspecialchars($_POST['i12'] ?? '');
 
-        /*$error = '';
-        if (($_POST['dni'] ?? '') !== '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dni'])) {
-            $error .= 'El DNI de la víctima no tiene un formato válido (8 números y una letra). ';
+        $error = '';
+        if(empty($_POST['nombre']) || trim($_POST['nombre']) == ''){
+            $error .= 'El nombre de la víctima no puede estar vacio (debe rellenar este campo). <br />';
         }
-        if (($_POST['correo'] ?? '') !== '' && !filter_var($_POST['correo'], FILTER_VALIDATE_EMAIL)) {
-            $error .= 'El correo electrónico de la víctima no tiene un formato válido.';
+        if (($_POST['dni'] ?? '') == '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dni'])) {
+            $error .= 'El DNI de la víctima no tiene un formato válido (8 números y una letra). <br /> ';
+        }
+        if (($_POST['correo'] ?? '') == '' && !filter_var($_POST['correo'], FILTER_VALIDATE_EMAIL)) {
+            $error .= 'El correo electrónico de la víctima no tiene un formato válido. <br />';
         }
         if ($error !== '') {
-            require ('datosvictima.php');
+            require('html/datosVictima.html');
             die;
-        }*/
+        }
     }
 
     if($_POST['pagina'] === '3'){
@@ -51,20 +54,23 @@ if(isset($_POST['pagina'])){
         $datos['i3'] = htmlspecialchars($_POST['i3'] ?? '');
         $datos['i4'] = htmlspecialchars($_POST['i4'] ?? '');
 
-        /*$error = '';
-        if (($_POST['dniAgresor'] ?? '') !== '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dniAgresor'])) {
-            $error .= 'El DNI del agresor no tiene un formato válido (8 números y una letra). ';
+        $error = '';
+        if(empty($_POST['nombre']) || trim($_POST['nombre']) == ''){
+            $error .= 'El nombre del agresor no puede estar vacio (debe rellenar este campo). <br />';
         }
-        if (($_POST['correoAgresor'] ?? '') !== '' && !filter_var($_POST['correoAgresor'], FILTER_VALIDATE_EMAIL)) {
-            $error .= 'El correo electrónico del agresor no tiene un formato válido.';
+        if (($_POST['dniAgresor'] ?? '') == '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dniAgresor'])) {
+            $error .= 'El DNI del agresor no tiene un formato válido (8 números y una letra). <br /> ';
+        }
+        if (($_POST['correoAgresor'] ?? '') == '' && !filter_var($_POST['correoAgresor'], FILTER_VALIDATE_EMAIL)) {
+            $error .= 'El correo electrónico del agresor no tiene un formato válido. <br />';
         }
         if ($error !== '') {
-            require ('datosagresor.php');
+            require ('html/datosAgresor.html');
             die;
-        }*/
+        }
     }   
 }
-var_dump($_POST);
+
 //-----------------------lógica--------------------------------------
     if (isset($_POST['enviarViogen']) || isset($_POST['i1'])) {
         $puntos = 0;
@@ -137,7 +143,7 @@ var_dump($_POST);
         $agresores[] = $agresorData;
         file_put_contents('datos/agresores.json', json_encode($agresores, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     }
-
+//-----------------------Navegación------------------------------------
     if(isset($_POST['comenzar']) || isset($_POST['volverIncidencia'])){
         require('html/formularioIncidencia.html');
         die;
