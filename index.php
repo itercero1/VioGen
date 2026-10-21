@@ -111,12 +111,12 @@ if(isset($_POST['pagina'])){
             mkdir('datos');
         }
 
-        $id = uniqid(); // Genera un ID único para enlazar los 3 JSON
+        $id = uniqid();
         $incidenciaTexto = $datos['incidencia'] ?? '';
         $victimaData     = $datos['victima'] ?? [];
         $agresorData     = $datos['agresor'] ?? [];
 
-        // A) Guardar en datos/incidencias.json
+
         $incidencias = file_exists('datos/incidencias.json') ? json_decode(file_get_contents('datos/incidencias.json'), true) : [];
         if (!is_array($incidencias)) { $incidencias = []; }
         $incidencias[] = [
@@ -129,14 +129,14 @@ if(isset($_POST['pagina'])){
         ];
         file_put_contents('datos/incidencias.json', json_encode($incidencias, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-        // B) Guardar en datos/victimas.json
+        
         $victimas = file_exists('datos/victimas.json') ? json_decode(file_get_contents('datos/victimas.json'), true) : [];
         if (!is_array($victimas)) { $victimas = []; }
         $victimaData['idIncidencia'] = $id;
         $victimas[] = $victimaData;
         file_put_contents('datos/victimas.json', json_encode($victimas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-        // C) Guardar en datos/agresores.json
+        
         $agresores = file_exists('datos/agresores.json') ? json_decode(file_get_contents('datos/agresores.json'), true) : [];
         if (!is_array($agresores)) { $agresores = []; }
         $agresorData['idIncidencia'] = $id;
