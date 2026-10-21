@@ -26,8 +26,8 @@
             <h1 id="hero-title">Tu voz importa.<br><span>Estamos para escucharte.</span></h1>
             <p class="hero-description">Un espacio para contar lo que está ocurriendo y ayudar a valorar cada situación con cuidado, respeto y confidencialidad.</p>
 
-            <form action= "index.php" method="post" class="landing-form">
-                <input type="hidden" name="datos" value="<?= htmlspecialchars(json_encode($datos)) ?>"/>
+            <form method="post" class="landing-form">
+                <input type="hidden" name="datos" value="<?= htmlspecialchars(json_encode($datos ?? [])) ?>"/>
                 <button name="comenzar">
                     Comenzar ahora
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
