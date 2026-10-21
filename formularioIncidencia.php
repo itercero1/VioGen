@@ -1,4 +1,3 @@
-<?php var_dump($_POST); ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,13 +18,13 @@
 
             <div class="pregunta">
                 <p>1. ¿Ha existido violencia psicológica (vejaciones, insultos y humillaciones)?</p>
-                <label><input type="radio" name="i1" value="si" required <?= ($datos['i1'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
+                <label><input type="radio" name="i1" value="si" <?= ($datos['i1'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
                 <label><input type="radio" name="i1" value="no" <?= ($datos['i1'] ?? '') === 'no' ? 'checked' : ''?>> No</label>
             </div>
 
             <div class="pregunta">
                 <p>2. ¿Ha existido violencia física?</p>
-                <label><input type="radio" name="i2" value="si" required <?= ($datos['i2'] ?? '') === 'si' ? 'checked' : '' ?> > Sí</label>
+                <label><input type="radio" name="i2" value="si" <?= ($datos['i2'] ?? '') === 'si' ? 'checked' : '' ?> > Sí</label>
                 <label><input type="radio" name="i2" value="no" <?= ($datos['i2'] ?? '') === 'no' ? 'checked' : '' ?> > No</label>
             </div>
         </fieldset>
@@ -36,13 +35,13 @@
 
             <div class="pregunta">
                 <p>9. ¿La víctima ha expresado al agresor su intención de romper la relación hace menos de seis meses? </p>
-               <label><input type="radio" name="i9" value="si" required <?= ($datos['i9'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
+               <label><input type="radio" name="i9" value="si" <?= ($datos['i9'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
                 <label><input type="radio" name="i9" value="no" <?= ($datos['i9'] ?? '') === 'no' ? 'checked' : '' ?>> No</label>
             </div>
 
             <div class="pregunta">
                 <p>10. ¿La víctima piensa que el agresor es capaz de agredirla con mucha violencia o incluso matarla?</p>
-                <label><input type="radio" name="i10" value="si" required <?= ($datos['i10'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
+                <label><input type="radio" name="i10" value="si" <?= ($datos['i10'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
                 <label><input type="radio" name="i10" value="no" <?= ($datos['i10'] ?? '') === 'no' ? 'checked' : '' ?>> No</label>
             </div>
         </fieldset>

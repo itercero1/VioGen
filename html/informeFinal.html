@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/inicio.css?v=20261019-3">
     <title>Informe Final</title>
 </head>
 <body>
@@ -29,30 +30,30 @@
         <p><label>Correo electrónico</label></p>
     </div>
 -->
-    <div>
+    <section class="tarjeta-resultado valoracion">
         <h2>Valoración</h2>
-        <p><label>Puntuación: <?= $puntos; ?></label></p>
-        <p><label>Riesgo: <?= $valoracion ?></label></p><p>'El nivel de riesgo no solo depende de la puntuación sino de la valoración de los indicadores.'</p>
-    </div>
+        <p class="dato"><label>Puntuación: <?= $puntos; ?></label></p>
+        <p class="dato riesgo riesgo-<?= strtolower($valoracion) ?>"><label>Riesgo: <?= $valoracion ?></label></p><p class="nota">'El nivel de riesgo no solo depende de la puntuación sino de la valoración de los indicadores.'</p>
+    </section>
 
-    <div>
-        <p>TODOS LOS INDICADORES SE VALORAN COMO +1 EN PUNTUACIÓN SI LA RESPUESTA ES SI, EXCEPTO EL INDICADOR 10 EN EL CUAL SI LA RESPUESTA ES 'SI' PASA A SER AUTOMÁTICAMENTE ALTO.</p><br />
-        <p>LOS INDICADORES 11 Y 12 NO TIENEN PESO EN EL CÁLCULO FINAL, SIRVEN PARA TENER EN CUENTA EN LA POSTERIOR VALORACIÓN DEL AGENTE Y PARA RETROALIMENTAR LA APP PARA FUTURAS MEJORAS.</p><br/>
-        <p>A CONTINUACIÓN SE MUESTRAN LOS DIFERENTES INDICADORES CON SU VALOR SELECCIONADO</p>
+    <section class="tarjeta-resultado">
+        <p class="aviso">TODOS LOS INDICADORES SE VALORAN COMO +1 EN PUNTUACIÓN SI LA RESPUESTA ES SI, EXCEPTO EL INDICADOR 10 EN EL CUAL SI LA RESPUESTA ES 'SI' PASA A SER AUTOMÁTICAMENTE ALTO.</p><br />
+        <p class="aviso">LOS INDICADORES 11 Y 12 NO TIENEN PESO EN EL CÁLCULO FINAL, SIRVEN PARA TENER EN CUENTA EN LA POSTERIOR VALORACIÓN DEL AGENTE Y PARA RETROALIMENTAR LA APP PARA FUTURAS MEJORAS.</p><br/>
+        <p class="aviso">A CONTINUACIÓN SE MUESTRAN LOS DIFERENTES INDICADORES CON SU VALOR SELECCIONADO</p>
         <h2>Incidencias</h2>
-        <p><label>Inciendia 1: <?= $datos['i1'] ?? 'No se ha seleccionado nada' ?></label> </p>
-        <p><lable>Inciendia 2: <?= $datos['i2'] ?? 'No se ha seleccionado nada' ?> </lable></p>
-        <p><label>Inciendia 3: <?= $datos['i3'] ?? 'No se ha seleccionado nada' ?></label></p>
-        <p><label>Inciendia 4: <?= $datos['i4'] ?? 'No se ha seleccionado nada' ?></label></p>
-        <p><label>Inciendia 5: <?= $datos['i5'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Inciendia 6: <?= $datos['i6'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Inciendia 7: <?= $datos['i7'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Incidencia 8: <?= $datos['i8'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Incidencia 9: <?= $datos['i9'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Incidencia 10: <?= $datos['i10'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Incidencia 11: <?= $datos['i11'] ?? 'No se ha seleccionado nada'?></label></p>
-        <p><label>Incidencia 12: <?= $datos['i12'] ?? 'No se ha seleccionado nada'?></label></p>
-    </div>
+        <p class="indicador"><label>Inciendia 1: <?= $datos['i1'] ?? 'No se ha seleccionado nada' ?></label> </p>
+        <p class="indicador"><label>Inciendia 2: <?= $datos['i2'] ?? 'No se ha seleccionado nada' ?> </label></p>
+        <p class="indicador"><label>Inciendia 3: <?= $datos['i3'] ?? 'No se ha seleccionado nada' ?></label></p>
+        <p class="indicador"><label>Inciendia 4: <?= $datos['i4'] ?? 'No se ha seleccionado nada' ?></label></p>
+        <p class="indicador"><label>Inciendia 5: <?= $datos['i5'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Inciendia 6: <?= $datos['i6'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Inciendia 7: <?= $datos['i7'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Incidencia 8: <?= $datos['i8'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Incidencia 9: <?= $datos['i9'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Incidencia 10: <?= $datos['i10'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Incidencia 11: <?= $datos['i11'] ?? 'No se ha seleccionado nada'?></label></p>
+        <p class="indicador"><label>Incidencia 12: <?= $datos['i12'] ?? 'No se ha seleccionado nada'?></label></p>
+    </section>
 
    
 

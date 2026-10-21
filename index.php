@@ -25,6 +25,18 @@ if(isset($_POST['pagina'])){
         $datos['i8'] = htmlspecialchars($_POST['i8'] ?? '');
         $datos['i11'] = htmlspecialchars($_POST['i11'] ?? '');
         $datos['i12'] = htmlspecialchars($_POST['i12'] ?? '');
+
+        $error = '';
+        if (($_POST['dni'] ?? '') !== '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dni'])) {
+            $error .= 'El DNI de la víctima no tiene un formato válido (8 números y una letra). ';
+        }
+        if (($_POST['correo'] ?? '') !== '' && !filter_var($_POST['correo'], FILTER_VALIDATE_EMAIL)) {
+            $error .= 'El correo electrónico de la víctima no tiene un formato válido.';
+        }
+        if ($error !== '') {
+            require ('datosvictima.php');
+            die;
+        }
     }
 
     if($_POST['pagina'] === '3'){
@@ -37,6 +49,18 @@ if(isset($_POST['pagina'])){
 
         $datos['i3'] = htmlspecialchars($_POST['i3'] ?? '');
         $datos['i4'] = htmlspecialchars($_POST['i4'] ?? '');
+
+        $error = '';
+        if (($_POST['dniAgresor'] ?? '') !== '' && !preg_match('/^[0-9]{8}[A-Za-z]$/', $_POST['dniAgresor'])) {
+            $error .= 'El DNI del agresor no tiene un formato válido (8 números y una letra). ';
+        }
+        if (($_POST['correoAgresor'] ?? '') !== '' && !filter_var($_POST['correoAgresor'], FILTER_VALIDATE_EMAIL)) {
+            $error .= 'El correo electrónico del agresor no tiene un formato válido.';
+        }
+        if ($error !== '') {
+            require ('datosagresor.php');
+            die;
+        }
     }
 }
 
@@ -131,8 +155,6 @@ if(isset($_POST['irAgresor'])){
             die;
         }
     }
-var_dump($_POST);
-
 
 ?>
 <!DOCTYPE html>

@@ -8,6 +8,7 @@
 </head>
 <body>
     <h1>DATOS DE LA VÍCTIMA</h1>
+    <?= ($error ?? '') !== '' ? '<p class="error">' . $error . '</p>' : '' ?>
     <form method="post">
      <div class="persona">
             <h2>Datos del Agresor</h2>
@@ -21,13 +22,13 @@
 
             <div class="pregunta">
                 <p>3. En los últimos seis meses, ¿el agresor muestra conductas de control?</p>
-                <label><input type="radio" name="i3" value="si" required <?= ($datos['i3'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
+                <label><input type="radio" name="i3" value="si" <?= ($datos['i3'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
                 <label><input type="radio" name="i3" value="no" <?= ($datos['i3'] ?? '') === 'no' ? 'checked' : '' ?>> No</label>
             </div>
 
             <div class="pregunta">
                 <p>4. En los últimos seis meses, ¿el agresor muestra conductas de acoso?</p>
-                <label><input type="radio" name="i4" value="si" required <?= ($datos['i4'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
+                <label><input type="radio" name="i4" value="si" <?= ($datos['i4'] ?? '') === 'si' ? 'checked' : '' ?>> Sí</label>
                 <label><input type="radio" name="i4" value="no" <?= ($datos['i4'] ?? '') === 'no' ? 'checked' : '' ?>> No</label>
             </div>
         </fieldset>
