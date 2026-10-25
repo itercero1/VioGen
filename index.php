@@ -79,7 +79,7 @@ if(isset($_POST['pagina'])){
 }
 
 //-----------------------lógica--------------------------------------
-    if (isset($_POST['enviarViogen']) || isset($_POST['i1'])) {
+    if (isset($_POST['formDatos'])) {
         $puntos = 0;
         $respuestas = [];
 
